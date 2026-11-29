@@ -6,6 +6,7 @@ dependencies:
   - pip
   - pip:
     - langchain>=1.5.2
+    - langchain-classic>=1.0.0
     - langchain-openai>=1.8.5
     - python-dotenv>=1.2.4
     - openai>=3.60.0
