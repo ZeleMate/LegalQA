@@ -2,7 +2,7 @@ import json
 import sqlite3
 
 from langchain_openai import ChatOpenAI
-from langchain.prompts import PromptTemplate
+from langchain_core.prompts import PromptTemplate
 from langchain_core.documents import Document
 
 # Hogy elkerüljük a körkörös importot, a type hint-hez stringként adjuk meg az osztályt

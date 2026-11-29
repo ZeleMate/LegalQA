@@ -1,5 +1,4 @@
 import sqlite3
-from datetime import datetime
 import json
 from langchain_openai import ChatOpenAI
 
@@ -47,55 +46,6 @@ class UserFeedback:
         ))
         conn.commit()
         conn.close()
-
-    def analyze_feedback(self) -> dict:
-        """
-        Visszajelzések elemzése az adatbázisból
-        """
-        conn = sqlite3.connect('feedback.db')
-        c = conn.cursor()
-
-        # Alapvető statisztikák
-        c.execute('SELECT AVG(rating) FROM feedback')
-        avg_rating = c.fetchone()[0] or 0
-
-        c.execute('SELECT rating, COUNT(*) FROM feedback GROUP BY rating')
-        rating_distribution = dict(c.fetchall())
-
-        c.execute('SELECT comments FROM feedback WHERE comments != ""')
-        comments = [row[0] for row in c.fetchall()]
-
-        conn.close()
-
-        analysis_prompt = f"""
-        Elemzd a következő visszajelzési adatokat:
-        
-        Átlagos értékelés: {avg_rating}
-        Értékelési eloszlás: {rating_distribution}
-        Megjegyzések: {comments}
-        
-        Add meg az elemzési eredményt JSON formátumban:
-        {{
-            "atlagos_ertekelés": float,
-            "ertekelési_eloszlás": dict,
-            "gyakori_hibak": ["hiba1", "hiba2", ...],
-            "javaslatok": ["javaslat1", "javaslat2", ...],
-            "trendek": ["trend1", "trend2", ...],
-            "minőségi_javulás": bool,
-            "javulási_területek": ["terület1", "terület2", ...]
-        }}
-        """
-
-        try:
-            analysis_result = self.llm.invoke(analysis_prompt)
-            return json.loads(analysis_result.content)
-        except (json.JSONDecodeError, TypeError, ValueError):
-            print(f"Hiba a visszajelzések JSON elemzése során.")
-            return {}
-        except Exception as e:
-            print(f"Hiba a visszajelzések elemzése során: {str(e)}")
-            return {}
-
 
 class FeedbackAnalyzer:
     """Részletes visszajelzés-elemző"""

@@ -1,9 +1,9 @@
 from dotenv import load_dotenv
 import os
 from langchain_openai import OpenAIEmbeddings, ChatOpenAI
-from langchain.chains import ConversationalRetrievalChain
+from langchain_classic.chains import ConversationalRetrievalChain
 from langchain_core.messages import HumanMessage, AIMessage
-from langchain.prompts import PromptTemplate
+from langchain_core.prompts import PromptTemplate
 
 from .data_processing import DocumentCache
 from .retrieval import CustomRetriever
